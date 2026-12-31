@@ -2,7 +2,7 @@ name: Update Monkeytype stats
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 0 */1 * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
           python-version: "3.x"
 
       - name: Generate stats panel
+        env:
+          MONKEYTYPE_APE_KEY: ${{ secrets.MONKEYTYPE_APE_KEY }}
         run: python .github/scripts/update_monkeytype_stats.py --output monkeytype-stats.svg
 
       - name: Commit updated panel
