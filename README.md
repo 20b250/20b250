@@ -11,3 +11,11 @@ I work as a AL Developer, but I'm also studying Computer Engineering in UOC (Uni
 - 🌍 You can also reach out in Spanish!
 - 😄 Pronouns: He/Him
 - ⚡ Fun fact: "Sí is not an option". Those who know, know ;)
+
+## Monkeytype stats
+
+<p align="center">
+  <a href="https://monkeytype.com/profile/20b250">
+    <img src="./monkeytype-stats.svg" alt="Monkeytype stats for 20b250" />
+  </a>
+</p>

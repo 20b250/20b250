@@ -1,0 +1,38 @@
+name: Update Monkeytype stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    env:
+      MONKEYTYPE_USERNAME: ${{ vars.MONKEYTYPE_USERNAME }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate stats panel
+        run: python .github/scripts/update_monkeytype_stats.py --output monkeytype-stats.svg
+
+      - name: Commit updated panel
+        run: |
+          git add monkeytype-stats.svg
+          if git diff --cached --quiet; then
+            echo "Monkeytype stats are already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Monkeytype stats"
+            git push
+          fi
