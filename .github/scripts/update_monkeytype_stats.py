@@ -268,13 +268,10 @@ def make_svg(profile, tests_by_days, last_day):
   {draw_personal_bests(profile)}
 
   <rect x="18" y="429" width="1233" height="333" rx="12" fill="{PANEL}"/>
-  <rect x="38" y="450" width="286" height="48" rx="8" fill="{BACKGROUND}"/>
-  {text_element(50, 481, "last 12 months", 19, TEXT)}
-  <path d="m297 470 6 6 6-6" fill="none" stroke="{TEXT}" stroke-width="2"/>
+  {text_element(38, 481, "Typing activity", 19, TEXT, weight="600")}
   {text_element(346, 481, f"{activity_total:,} tests", 19, SUBTLE)}
   {text_element(1020, 481, "less", 18, SUBTLE)}
   {activity_svg}
-  {text_element(638, 740, "Note: All activity data is using UTC time.", 12, SUBTLE, anchor="middle")}
 </svg>
 """
 
