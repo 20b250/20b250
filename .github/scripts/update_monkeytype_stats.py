@@ -214,11 +214,11 @@ def draw_activity_calendar(tests_by_days, last_day):
         parts.append(text_element(38, grid_y + row * row_pitch + 14, label, 16, SUBTLE))
 
     for level, color in enumerate(ACTIVITY_COLORS):
-        x = 1094 + level * 22
+        x = 1070 + level * 22
         parts.append(
             f'<rect x="{x}" y="464" width="19" height="19" rx="3" fill="{color}"/>'
         )
-    parts.append(text_element(1220, 481, "more", 18, SUBTLE))
+    parts.append(text_element(1196, 481, "more", 18, SUBTLE))
 
     total_tests = sum(counts)
     return total_tests, "".join(parts)
@@ -269,8 +269,8 @@ def make_svg(profile, tests_by_days, last_day):
 
   <rect x="18" y="429" width="1233" height="333" rx="12" fill="{PANEL}"/>
   {text_element(38, 481, "Typing activity: last 12 months", 19, TEXT, weight="600")}
-  {text_element(346, 481, f"{activity_total:,} tests", 19, SUBTLE)}
-  {text_element(1020, 481, "less", 18, SUBTLE)}
+  {text_element(420, 481, f"{activity_total:,} tests", 19, SUBTLE)}
+  {text_element(996, 481, "less", 18, SUBTLE)}
   {activity_svg}
 </svg>
 """
